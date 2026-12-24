@@ -18,6 +18,7 @@ import {
   Flame,
   Moon,
   HeartPulse,
+  Home,
 } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -49,9 +50,18 @@ export default function Sidebar({ user, onOpenAuth, onLogout }) {
     ? user.name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase()
     : null;
 
+  const mobileItems = [
+    { path: "/dashboard", label: "Home", icon: Home },
+    { path: "/analyze", label: "Analyze", icon: Sparkles },
+    { path: "/food-checker", label: "Food", icon: Utensils },
+    { path: "/routine", label: "Routine", icon: Clock },
+  ];
+
   return (
+    <>
     <aside
-      className={`sidebar-panel ${collapsed ? "sidebar-collapsed" : ""} relative flex flex-col justify-between shrink-0 min-h-screen bg-[#1A2620] text-white select-none`}
+      aria-label="Desktop navigation"
+      className={`desktop-sidebar sidebar-panel ${collapsed ? "sidebar-collapsed" : ""} relative flex flex-col justify-between shrink-0 min-h-screen bg-[#1A2620] text-white select-none`}
       style={{ width: collapsed ? "72px" : "256px" }}
     >
       {/* ── Top section ── */}
@@ -199,5 +209,17 @@ export default function Sidebar({ user, onOpenAuth, onLogout }) {
         </button>
       </div>
     </aside>
+    <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
+      {mobileItems.map(({ path, label, icon: Icon }) => {
+        const active = location.pathname === path;
+        return (
+          <Link key={path} to={path} className={`mobile-nav-item ${active ? "active" : ""}`}>
+            <Icon className="w-[19px] h-[19px]" strokeWidth={active ? 2.4 : 1.8} />
+            <span>{label}</span>
+          </Link>
+        );
+      })}
+    </nav>
+    </>
   );
 }
