@@ -19,6 +19,8 @@ import {
   Moon,
   HeartPulse,
   Home,
+  Menu,
+  X,
 } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -38,9 +40,12 @@ const NAV_ITEMS = [
 export default function Sidebar({ user, onOpenAuth, onLogout }) {
   const location = useLocation();
   const [collapsed, setCollapsed] = useState(() => {
-    try { return localStorage.getItem("ayurai_sidebar_collapsed") === "true"; }
-    catch { return false; }
+    try {
+      const saved = localStorage.getItem("ayurai_sidebar_collapsed");
+      return saved === null ? true : saved === "true";
+    } catch { return true; }
   });
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     localStorage.setItem("ayurai_sidebar_collapsed", collapsed);
@@ -209,17 +214,33 @@ export default function Sidebar({ user, onOpenAuth, onLogout }) {
         </button>
       </div>
     </aside>
-    <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
-      {mobileItems.map(({ path, label, icon: Icon }) => {
-        const active = location.pathname === path;
-        return (
-          <Link key={path} to={path} className={`mobile-nav-item ${active ? "active" : ""}`}>
-            <Icon className="w-[19px] h-[19px]" strokeWidth={active ? 2.4 : 1.8} />
-            <span>{label}</span>
-          </Link>
-        );
-      })}
-    </nav>
+    <div className="mobile-sidebar-shell">
+      <header className="mobile-topbar">
+        <Link to="/dashboard" className="flex items-center gap-2.5">
+          <span className="w-9 h-9 rounded-xl bg-[#3E6B4A] flex items-center justify-center text-white shadow-md">
+            <Leaf className="w-4 h-4" />
+          </span>
+          <span className="font-display text-[24px] text-[#1E2B21]">Ayur<span className="italic font-normal text-[#3E6B4A]">AI</span></span>
+        </Link>
+        <button className="mobile-menu-button" onClick={() => setMobileOpen(true)} aria-label="Open navigation">
+          <Menu className="w-5 h-5" />
+        </button>
+      </header>
+      {mobileOpen && <button className="mobile-drawer-backdrop" onClick={() => setMobileOpen(false)} aria-label="Close navigation" />}
+      <aside className={`mobile-drawer ${mobileOpen ? "open" : ""}`} aria-label="Mobile navigation">
+        <div className="flex items-center justify-between px-5 py-5 border-b border-white/10">
+          <span className="font-display text-2xl text-white">Ayur<span className="italic text-[#7DB88A]">AI</span></span>
+          <button onClick={() => setMobileOpen(false)} className="text-white/60 p-2" aria-label="Close navigation"><X className="w-5 h-5" /></button>
+        </div>
+        <nav className="p-3 space-y-1 overflow-y-auto">
+          {NAV_ITEMS.map(({ path, label, icon: Icon }) => (
+            <Link key={path} to={path} onClick={() => setMobileOpen(false)} className={`mobile-drawer-link ${location.pathname === path ? "active" : ""}`}>
+              <Icon className="w-[18px] h-[18px]" /><span>{label}</span>
+            </Link>
+          ))}
+        </nav>
+      </aside>
+    </div>
     </>
   );
 }

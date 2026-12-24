@@ -89,50 +89,66 @@ body {
   transform: translateX(-6px);
 }
 
-.mobile-bottom-nav { display: none; }
+.mobile-sidebar-shell { display: none; }
 
 @media (max-width: 767px) {
   .desktop-sidebar { display: none !important; }
-
-  .mobile-bottom-nav {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    position: fixed;
-    z-index: 80;
-    left: 12px;
-    right: 12px;
-    bottom: max(12px, env(safe-area-inset-bottom));
-    min-height: 64px;
-    padding: 6px;
-    background: rgba(26, 38, 32, .97);
-    border: 1px solid rgba(255,255,255,.1);
-    border-radius: 22px;
-    box-shadow: 0 12px 35px rgba(20, 35, 25, .25);
+  .mobile-sidebar-shell { display: block; }
+  .mobile-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: 68px;
+    padding: 0 16px;
+    background: rgba(248,245,239,.94);
+    border-bottom: 1px solid var(--ayur-border);
     backdrop-filter: blur(14px);
   }
-
-  .mobile-nav-item {
+  .mobile-menu-button {
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-direction: column;
-    gap: 3px;
-    color: rgba(255,255,255,.54);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: .01em;
-    border-radius: 16px;
-    transition: .2s ease;
+    width: 42px;
+    height: 42px;
+    color: var(--ayur-text);
+    background: white;
+    border: 1px solid var(--ayur-border);
+    border-radius: 13px;
   }
-
-  .mobile-nav-item.active {
-    color: #fff;
-    background: #3E6B4A;
+  .mobile-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(20, 30, 24, .45);
   }
-
-  .mobile-nav-item:active { transform: scale(.96); }
-
-  main { padding-bottom: 92px; }
+  .mobile-drawer {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(86vw, 320px);
+    z-index: 100;
+    background: #1A2620;
+    color: white;
+    transform: translateX(-105%);
+    transition: transform .24s ease;
+    box-shadow: 12px 0 35px rgba(20, 35, 25, .24);
+  }
+  .mobile-drawer.open { transform: translateX(0); }
+  .mobile-drawer-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    color: rgba(255,255,255,.68);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .mobile-drawer-link.active { background: #3E6B4A; color: white; }
+  .mobile-drawer-link:active { transform: scale(.98); }
+  main { padding-bottom: 24px; }
   body { font-size: 14px; }
 }
 
