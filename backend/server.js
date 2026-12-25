@@ -738,6 +738,19 @@ app.post("/api/viruddha-check", (req, res) => {
     { a: "radish", b: "milk", reason: "Pungent radish combined with milk creates intense opposing Virya." },
     { a: "egg", b: "milk", reason: "Heavy animal proteins combined with dairy overwhelm the digestive Agni." },
     { a: "fish", b: "yogurt", reason: "Heating fish with heavy channel-blocking curd generates severe toxins." },
+    { a: "milk", b: "leafy", reason: "Milk with raw leafy greens is a heavy, poorly combining mixture; cook greens separately and space them from milk." },
+    { a: "milk", b: "radish", reason: "Radish and milk have opposing qualities and are traditionally avoided together." },
+    { a: "honey", b: "ghee", reason: "Equal quantities of honey and ghee are classically described as incompatible; never combine equal weights." },
+    { a: "honey", b: "hot", reason: "Do not add raw honey to boiling liquids; allow the drink to cool to lukewarm first." },
+    { a: "banana", b: "buttermilk", reason: "Banana with sour fermented dairy is heavy and may increase Kapha and Ama." },
+    { a: "banana", b: "yogurt", reason: "Banana with yogurt is a heavy, channel-clogging combination traditionally avoided." },
+    { a: "melon", b: "cheese", reason: "Fast-digesting melon with heavy cheese can ferment and disturb digestion." },
+    { a: "melon", b: "yogurt", reason: "Melon and fermented dairy digest at different rates and are traditionally separated." },
+    { a: "fruit", b: "fish", reason: "Fruit and fish have conflicting digestive profiles and are best consumed separately." },
+    { a: "fish", b: "sesame", reason: "Fish with sesame is traditionally considered a conflicting heating combination." },
+    { a: "fish", b: "honey", reason: "Fish with honey is a classical incompatible combination." },
+    { a: "ghee", b: "cold water", reason: "Large amounts of ghee immediately with cold water may impair digestion; use warm water if needed." },
+    { a: "curd", b: "night", reason: "Curd at night can increase Kapha; choose diluted buttermilk or avoid it in congestion." },
   ];
 
   const fa = foodA.toLowerCase().trim();

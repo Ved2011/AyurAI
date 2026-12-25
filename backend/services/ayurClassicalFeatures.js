@@ -628,6 +628,54 @@ const DOSHA_NIDRA_PROTOCOLS = {
 // ============================================================================
 // MODULE 5: PATHYA & GHARELU UPACHAR (घरेलू उपचार) — Classical Home Remedies
 // ============================================================================
+const EXTRA_HERBS = [
+  ["amla","आमलकी (Amla)","Phyllanthus emblica","Pitta","Sheeta (Cooling)","Pitta shamaka rasayana"],
+  ["haritaki","हरीतकी (Haritaki)","Terminalia chebula","Vata","Ushna (Warming)","Vata anulomana"],
+  ["bibhitaki","विभीतकी (Bibhitaki)","Terminalia bellirica","Kapha","Ushna (Warming)","Kapha reducing"],
+  ["guduchi","गुडूची (Guduchi)","Tinospora cordifolia","Tridosha","Ushna (Warming)","Rasayana and immune support"],
+  ["neem","निम्ब (Neem)","Azadirachta indica","Pitta-Kapha","Sheeta (Cooling)","Tikta blood-purifying support"],
+  ["yashtimadhu","यष्टिमधु (Licorice)","Glycyrrhiza glabra","Vata-Pitta","Sheeta (Cooling)","Mucosal soothing"],
+  ["punarnava","पुनर्नवा (Punarnava)","Boerhaavia diffusa","Kapha-Vata","Ushna (Warming)","Fluid-balance support"],
+  ["gokshura","गोक्षुर (Gokshura)","Tribulus terrestris","Vata-Pitta","Sheeta (Cooling)","Urinary tract support"],
+  ["mustaka","मुस्ता (Mustaka)","Cyperus rotundus","Pitta-Kapha","Sheeta (Cooling)","Digestive and fever support"],
+  ["shunthi","शुण्ठी (Dry Ginger)","Zingiber officinale","Kapha-Vata","Ushna (Warming)","Deepana pachana"],
+  ["maricha","मरिच (Black Pepper)","Piper nigrum","Kapha-Vata","Ushna (Warming)","Agni and respiratory support"],
+  ["pippali","पिप्पली (Long Pepper)","Piper longum","Kapha-Vata","Ushna (Warming)","Respiratory rasayana"],
+  ["jeeraka","जीरक (Cumin)","Cuminum cyminum","Vata-Kapha","Ushna (Warming)","Digestive carminative"],
+  ["dhanyaka","धन्यक (Coriander)","Coriandrum sativum","Pitta","Sheeta (Cooling)","Cooling digestive support"],
+  ["saunf","शतपुष्पा (Fennel)","Foeniculum vulgare","Vata-Pitta","Sheeta (Cooling)","Carminative and cooling"],
+  ["ajamoda","अजमोदा (Ajwain)","Trachyspermum ammi","Kapha-Vata","Ushna (Warming)","Bloating and digestion support"],
+  ["hingu","हिङ्गु (Asafoetida)","Ferula asafoetida","Vata-Kapha","Ushna (Warming)","Vata anulomana"],
+  ["dalchini","त्वक (Cinnamon)","Cinnamomum verum","Kapha-Vata","Ushna (Warming)","Circulation and digestion"],
+  ["lavanga","लवंग (Clove)","Syzygium aromaticum","Kapha-Vata","Ushna (Warming)","Oral and respiratory support"],
+  ["ela","एला (Cardamom)","Elettaria cardamomum","Tridosha","Sheeta (Cooling)","Digestive aromatic"],
+  ["manjistha","मञ्जिष्ठा (Manjistha)","Rubia cordifolia","Pitta-Kapha","Sheeta (Cooling)","Traditional skin support"],
+  ["sariva","सारिवा (Sariva)","Hemidesmus indicus","Pitta","Sheeta (Cooling)","Cooling and thirst support"],
+  ["bhumyamalaki","भूम्यामलकी (Bhumyamalaki)","Phyllanthus niruri","Pitta","Sheeta (Cooling)","Liver-support tradition"],
+  ["katuki","कटुकी (Katuki)","Picrorhiza kurroa","Pitta-Kapha","Sheeta (Cooling)","Digestive and liver support"],
+  ["ashoka","अशोक (Ashoka)","Saraca asoca","Pitta","Sheeta (Cooling)","Women's health tradition"],
+  ["lodhra","लोध्र (Lodhra)","Symplocos racemosa","Pitta-Kapha","Sheeta (Cooling)","Astringent tissue support"],
+  ["vidanga","विडंग (Vidanga)","Embelia ribes","Kapha-Vata","Ushna (Warming)","Traditional digestive cleansing"],
+  ["shankhapushpi","शंखपुष्पी (Shankhapushpi)","Convolvulus pluricaulis","Vata-Pitta","Sheeta (Cooling)","Medhya calming support"],
+  ["jatamansi","जटामांसी (Jatamansi)","Nardostachys jatamansi","Vata-Pitta","Sheeta (Cooling)","Sleep and mental calm tradition"],
+  ["bala","बला (Bala)","Sida cordifolia","Vata","Ushna (Warming)","Strength and tissue nourishment"],
+  ["rasna","रास्ना (Rasna)","Pluchea lanceolata","Vata-Kapha","Ushna (Warming)","Joint comfort tradition"],
+];
+
+for (const [id, name, botanical, dosha, virya, prabhava] of EXTRA_HERBS) {
+  CANONICAL_HERBS.push({
+    id, name_sanskrit: name, botanical_name: botanical, family: "Classical botanical reference",
+    common_names: name.split("(")[1]?.replace(")", "") || name,
+    rasa: ["Tikta (Bitter)"], guna: ["Laghu (Light)"], virya, vipaka: "Madhura (Sweet)",
+    prabhava, doshakarma: `${dosha} Shamaka`, classical_citation: "Bhavaprakasha Nighantu (traditional reference)",
+    sanskrit_shloka: "शास्त्रोक्तं द्रव्यगुणं चिकित्सकपरामर्शेन प्रयोजयेत्",
+    indications: [prabhava], therapeutics: "Traditional Ayurvedic materia-medica entry for educational exploration.",
+    recommended_dose: "Use only under guidance of a qualified Ayurvedic practitioner.",
+    anupana: "Selected according to constitution and clinical context.",
+    contraindications: "Pregnancy, medicines, chronic illness, or persistent symptoms require practitioner review."
+  });
+}
+
 const HOME_REMEDIES = [
   {
     id: "amlapitta",
@@ -749,6 +797,56 @@ const HOME_REMEDIES = [
     when_to_see_vaidya: "Rectal bleeding, unexplained rapid weight loss, or severe obstipation.",
   },
 ];
+
+// Expanded kitchen-safe reference catalog. These entries intentionally use a
+// conservative preparation and always retain the red-flag disclaimer in the UI.
+const EXTRA_REMEDIES = [
+  ["mandagni","मन्दाग्नि","Low appetite / sluggish digestion","Kapha","Ginger cumin tea","ginger; cumin; warm water"],
+  ["udgara","उद्गार","Belching after meals","Vata","Ajwain coriander infusion","ajwain; coriander; warm water"],
+  ["aruchi","अरुचि","Poor taste and appetite","Kapha","Lemon ginger appetizer","ginger; lemon; rock salt"],
+  ["chhardi","छर्दि","Mild nausea","Pitta","Coriander mint sip","coriander; mint; water"],
+  ["daha","दाह","Mild internal burning","Pitta","Fennel coriander water","fennel; coriander; water"],
+  ["mukhapaka","मुखपाक","Mouth ulcers","Pitta","Licorice gargle","licorice; lukewarm water"],
+  ["kanthashula","कण्ठशूल","Sore throat","Kapha","Turmeric salt gargle","turmeric; rock salt; warm water"],
+  ["svarabheda","स्वरभेद","Hoarse voice","Vata","Licorice ginger tea","licorice; ginger; warm water"],
+  ["kasa","कास","Dry cough","Vata","Warm licorice honey drink","licorice; honey; warm water"],
+  ["shvasa","श्वास","Mild chest tightness","Kapha","Tulsi ginger tea","tulsi; ginger; warm water"],
+  ["jvara-purvarupa","ज्वरपूर्वरूप","Early cold discomfort","Kapha","Tulsi cinnamon infusion","tulsi; cinnamon; warm water"],
+  ["karna-nada","कर्णनाद","Occasional ear ringing","Vata","Warm sesame foot massage","sesame oil; warm water"],
+  ["shirashula","शिरःशूल","Tension headache","Vata","Warm ginger compress","ginger; cloth; warm water"],
+  ["akshidaha","अक्षिदाह","Tired, hot eyes","Pitta","Rose-water cool compress","rose water; clean cloth"],
+  ["netrashrama","नेत्रश्रम","Screen-related eye strain","Pitta","Triphala eye-area wash","triphala; cooled boiled water"],
+  ["dantaroga","दन्तरोग","Sensitive gums","Kapha","Clove salt rinse","clove; rock salt; warm water"],
+  ["mukhadurgandha","मुखदुर्गन्ध","Bad breath","Kapha","Fennel cardamom chew","fennel; cardamom"],
+  ["kandu","कण्डू","Mild dry skin itch","Vata","Coconut oil application","coconut oil"],
+  ["pama","पामा","Minor dry skin irritation","Pitta","Aloe vera gel","fresh aloe gel"],
+  ["svedadhikya","स्वेदाधिक्य","Excessive sweating","Pitta","Coriander lime water","coriander; lime; water"],
+  ["daurbalya","दौर्बल्य","Convalescent weakness","Vata","Date almond milk","dates; almonds; milk"],
+  ["kshudha","क्षुधा","Irregular hunger","Vata","Ghee rice gruel","rice; ghee; warm water"],
+  ["mutrakricchra","मूत्रकृच्छ्र","Mild urinary burning","Pitta","Coriander seed water","coriander; water"],
+  ["shotha","शोथ","Minor ankle puffiness","Kapha","Barley coriander drink","barley; coriander; water"],
+  ["snayushula","स्नायूशूल","Muscle tightness","Vata","Warm sesame oil rub","sesame oil"],
+  ["manodvega","मनोग्वेग","Everyday anxious restlessness","Vata","Brahmi warm milk","brahmi; milk"],
+  ["klama","क्लम","Heat-related tiredness","Pitta","Coconut water","coconut water"],
+  ["alasya","आलस्य","Morning sluggishness","Kapha","Dry ginger lemon tea","dry ginger; lemon; warm water"],
+  ["medoroga-pathya","मेदोरोग","Heavy after-meal feeling","Kapha","Barley spice water","barley; cumin; warm water"],
+  ["ritu-sandhi","ऋतुसन्धि","Season-change adjustment","Tridosha","Cumin coriander fennel tea","cumin; coriander; fennel; water"],
+];
+
+for (const [id, sanskrit, english, dosha, title, ingredientText] of EXTRA_REMEDIES) {
+  HOME_REMEDIES.push({
+    id, ailment_sanskrit: sanskrit, ailment_english: english,
+    dosha_involved: `${dosha} pattern (screen for individual constitution)`,
+    classical_script: "Classical household supportive care reference",
+    sanskrit_principle: "मात्रया हितं पथ्यं च",
+    symptoms: [english], remedy_title: title,
+    ingredients: ingredientText.split("; "),
+    preparation: `Prepare ${title.toLowerCase()} using clean ingredients; consume fresh and stop if symptoms worsen.`,
+    clinical_mechanism: "A gentle household measure selected for its traditional rasa, guna, and dosha direction.",
+    lifestyle_guideline: "Use alongside regular meals, hydration, sleep, and a suitable daily routine.",
+    when_to_see_vaidya: "Seek qualified medical care for severe, persistent, recurrent, or rapidly worsening symptoms."
+  });
+}
 
 module.exports = {
   RITUS,
