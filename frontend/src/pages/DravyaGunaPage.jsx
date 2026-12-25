@@ -54,7 +54,8 @@ export default function DravyaGunaPage() {
       h.common_names?.toLowerCase().includes(search.toLowerCase()) ||
       h.id.toLowerCase().includes(search.toLowerCase());
 
-    const matchesDosha = h.doshakarma.toLowerCase().includes(dosha);
+    const karma = h.doshakarma.toLowerCase();
+    const matchesDosha = karma.includes(dosha) || karma.includes("tridosha");
 
     return matchesSearch && matchesDosha;
   });
