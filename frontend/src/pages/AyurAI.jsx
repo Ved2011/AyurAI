@@ -59,6 +59,7 @@ export default function AyurAI() {
     try {
       const { data } = await axios.post(apiUrl("/analyze"), formData);
       setResult(data);
+      localStorage.setItem("ayurai_analysis", JSON.stringify(data));
       loadHistory();
       toast.success(`Your dominant dosha: ${data.dosha_name}`);
       setTimeout(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
@@ -77,6 +78,7 @@ export default function AyurAI() {
 
   const handleQuizResult = (data) => {
     setResult(data);
+    localStorage.setItem("ayurai_analysis", JSON.stringify(data));
     loadHistory();
     setTimeout(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
   };

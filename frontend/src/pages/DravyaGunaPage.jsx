@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import Sidebar from "@/components/layout/Sidebar";
 import AuthModal from "@/components/auth/AuthModal";
 import { getDravyaGunaHerbs } from "@/lib/classicalAyur";
+import DoshaGate, { getStoredDosha } from "@/components/ayur/DoshaGate";
 import {
   Leaf,
   Search,
@@ -22,6 +23,7 @@ export default function DravyaGunaPage() {
   const [doshaFilter, setDoshaFilter] = useState("all");
   const [selectedHerb, setSelectedHerb] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [dosha, setDosha] = useState(null);
 
   useEffect(() => {
     const saved = localStorage.getItem("ayurai_user");
@@ -30,6 +32,7 @@ export default function DravyaGunaPage() {
         setUser(JSON.parse(saved));
       } catch (e) {}
     }
+    setDosha(getStoredDosha());
 
     getDravyaGunaHerbs().then((data) => {
       setHerbs(data.herbs || []);
@@ -51,9 +54,7 @@ export default function DravyaGunaPage() {
       h.common_names?.toLowerCase().includes(search.toLowerCase()) ||
       h.id.toLowerCase().includes(search.toLowerCase());
 
-    const matchesDosha =
-      doshaFilter === "all" ||
-      h.doshakarma.toLowerCase().includes(doshaFilter.toLowerCase());
+    const matchesDosha = h.doshakarma.toLowerCase().includes(dosha);
 
     return matchesSearch && matchesDosha;
   });
@@ -78,7 +79,8 @@ export default function DravyaGunaPage() {
         </header>
 
         {/* Search & Filter Bar */}
-        <div className="flex flex-col sm:flex-row gap-3 mb-6">
+          <DoshaGate dosha={dosha}>
+          <div className="flex flex-col sm:flex-row gap-3 mb-6">
           <div className="relative flex-1">
             <Search className="w-4 h-4 absolute left-3.5 top-3.5 text-[#5A6960]" />
             <input
@@ -111,7 +113,7 @@ export default function DravyaGunaPage() {
         </div>
 
         {/* Main Grid: Left Catalog List, Right Detailed Profile */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Herb List (4 cols) */}
           <div className="lg:col-span-5 space-y-2.5 max-h-[750px] overflow-y-auto pr-1">
             {filteredHerbs.length === 0 ? (
@@ -152,6 +154,7 @@ export default function DravyaGunaPage() {
               })
             )}
           </div>
+          </DoshaGate>
 
           {/* Detailed Herb Inspector (7 cols) */}
           <div className="lg:col-span-7">

@@ -4,14 +4,17 @@ import AuthModal from "@/components/auth/AuthModal";
 import IncompatibleFoodChecker from "@/components/ayur/IncompatibleFoodChecker";
 import Disclaimer from "@/components/ayur/Disclaimer";
 import { Utensils } from "lucide-react";
+import DoshaGate, { getStoredDosha } from "@/components/ayur/DoshaGate";
 
 export default function FoodCheckerPage() {
   const [user, setUser] = useState(null);
   const [authOpen, setAuthOpen] = useState(false);
+  const [dosha, setDosha] = useState(null);
 
   useEffect(() => {
     const saved = localStorage.getItem("ayurai_user");
     if (saved) { try { setUser(JSON.parse(saved)); } catch (e) {} }
+    setDosha(getStoredDosha());
   }, []);
 
   const logout = () => {
@@ -42,7 +45,9 @@ export default function FoodCheckerPage() {
             </p>
           </div>
 
-          <IncompatibleFoodChecker />
+          <DoshaGate dosha={dosha}>
+            <IncompatibleFoodChecker dosha={dosha} />
+          </DoshaGate>
 
           <div className="mt-16">
             <Disclaimer />

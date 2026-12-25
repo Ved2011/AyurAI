@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import Sidebar from "@/components/layout/Sidebar";
 import AuthModal from "@/components/auth/AuthModal";
 import { getHomeRemedies } from "@/lib/classicalAyur";
+import DoshaGate, { getStoredDosha } from "@/components/ayur/DoshaGate";
 import {
   HeartPulse,
   Search,
@@ -20,6 +21,7 @@ export default function RemediesPage() {
   const [search, setSearch] = useState("");
   const [selectedRemedy, setSelectedRemedy] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [dosha, setDosha] = useState(null);
 
   useEffect(() => {
     const saved = localStorage.getItem("ayurai_user");
@@ -28,6 +30,7 @@ export default function RemediesPage() {
         setUser(JSON.parse(saved));
       } catch (e) {}
     }
+    setDosha(getStoredDosha());
 
     getHomeRemedies().then((data) => {
       setRemedies(data.remedies || []);
@@ -43,6 +46,9 @@ export default function RemediesPage() {
   };
 
   const filteredRemedies = remedies.filter((r) => {
+    if (!dosha) return false;
+    const involved = String(r.dosha_involved || "").toLowerCase();
+    if (!involved.includes(dosha)) return false;
     const q = search.toLowerCase();
     return (
       r.ailment_sanskrit.toLowerCase().includes(q) ||
@@ -84,7 +90,8 @@ export default function RemediesPage() {
         </div>
 
         {/* 2-Column Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <DoshaGate dosha={dosha}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Ailment List (5 cols) */}
           <div className="lg:col-span-5 space-y-2.5 max-h-[750px] overflow-y-auto pr-1">
             {filteredRemedies.map((rem) => {
@@ -119,6 +126,7 @@ export default function RemediesPage() {
               );
             })}
           </div>
+          </DoshaGate>
 
           {/* Remedy Recipe Details (7 cols) */}
           <div className="lg:col-span-7">
