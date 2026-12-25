@@ -11,7 +11,8 @@ function fmt(dt) {
   }
 }
 
-export default function History({ items, onDelete }) {
+export default function History({ items = [], onDelete = () => {} }) {
+  const safeItems = Array.isArray(items) ? items : [];
   return (
     <section id="history" data-testid="history-section" className="bg-[#ECEDE8]/60 border-y border-[#E2E4DF]">
       <div className="max-w-6xl mx-auto px-6 md:px-10 py-20 md:py-24">
@@ -25,7 +26,7 @@ export default function History({ items, onDelete }) {
           </p>
         </div>
 
-        {items.length === 0 ? (
+        {safeItems.length === 0 ? (
           <div
             data-testid="history-empty"
             className="rounded-3xl bg-white border border-dashed border-[#E2E4DF] p-12 text-center"
@@ -35,7 +36,9 @@ export default function History({ items, onDelete }) {
           </div>
         ) : (
           <div data-testid="history-list" className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {items.map((it) => (
+            {safeItems.map((it) => {
+              const symptoms = Array.isArray(it.symptoms) ? it.symptoms : [];
+              return (
               <div
                 key={it.id}
                 data-testid={`history-item-${it.id}`}
@@ -63,20 +66,21 @@ export default function History({ items, onDelete }) {
                 <div className="text-sm text-[#5C6B61] mt-3">
                   Age {it.age} · {it.lifestyle}
                 </div>
-                {it.symptoms.length > 0 && (
+                {symptoms.length > 0 && (
                   <div className="mt-4 flex flex-wrap gap-1.5">
-                    {it.symptoms.slice(0, 6).map((s) => (
+                    {symptoms.slice(0, 6).map((s) => (
                       <span key={s} className="text-xs px-2.5 py-1 rounded-full bg-[#ECEDE8] text-[#2C362F] border border-[#E2E4DF]">
                         {s.replace(/_/g, " ")}
                       </span>
                     ))}
-                    {it.symptoms.length > 6 && (
-                      <span className="text-xs px-2.5 py-1 rounded-full text-[#5C6B61]">+{it.symptoms.length - 6}</span>
+                    {symptoms.length > 6 && (
+                      <span className="text-xs px-2.5 py-1 rounded-full text-[#5C6B61]">+{symptoms.length - 6}</span>
                     )}
                   </div>
                 )}
               </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
