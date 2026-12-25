@@ -5,18 +5,18 @@
 @tailwind utilities;
 
 :root {
-  --ayur-bg: #F8F5EF;
+  --ayur-bg: #F4F1E9;
   --ayur-surface: #FFFFFF;
   --ayur-surface-2: #EDEDE8;
   --ayur-text: #1E2B21;
-  --ayur-text-muted: #5A6960;
-  --ayur-primary: #3E6B4A;
+  --ayur-text-muted: #3F5046;
+  --ayur-primary: #2F6B43;
   --ayur-primary-hover: #2F5238;
   --ayur-primary-light: #EAF2EC;
   --ayur-vata: #C8A96A;
   --ayur-pitta: #C05540;
   --ayur-kapha: #3E6B4A;
-  --ayur-border: #DFE1DB;
+  --ayur-border: #B9C1B9;
   --ayur-sidebar-w: 256px;
   --ayur-sidebar-mini: 72px;
 }
@@ -29,7 +29,7 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--ayur-bg);
-  color: var(--ayur-text);
+  color: #142019;
   font-family: 'Manrope', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -92,6 +92,7 @@ body {
 .mobile-sidebar-shell { display: none; }
 
 @media (max-width: 767px) {
+  html, body, #root, .App { width: 100%; min-width: 0; overflow-x: hidden; }
   .desktop-sidebar { display: none !important; }
   .mobile-sidebar-shell { display: block; }
   .mobile-topbar {
@@ -148,8 +149,12 @@ body {
   }
   .mobile-drawer-link.active { background: #3E6B4A; color: white; }
   .mobile-drawer-link:active { transform: scale(.98); }
-  main { padding-bottom: 24px; }
-  body { font-size: 14px; }
+  main { width: 100% !important; min-width: 0 !important; padding-bottom: 24px; overflow-x: hidden; }
+  main > div { width: 100% !important; max-width: none !important; padding-left: 16px !important; padding-right: 16px !important; }
+  body { font-size: 15px; }
+  h1, h2, h3, p { max-width: 100%; }
+  .text-\[\#5A6960\] { color: #3F5046 !important; }
+  .border-\[\#DFE1DB\] { border-color: #B9C1B9 !important; }
 }
 
 /* ─── Keyframes ─────────────────────────────────────── */
