@@ -722,6 +722,7 @@ app.post("/api/viruddha-check", (req, res) => {
   // 2. Comprehensive Classical Viruddha Ahara Fallback Dictionary
   const pairs = [
     { a: "milk", b: "fish", reason: "Opposing thermal energies (Virya) — milk is cooling (Sheeta), fish is heating (Ushna). Disturbs blood (Rakta Dhatu) and causes toxic Ama." },
+    { a: "milk", b: "garlic", reason: "Milk and garlic have opposing qualities and are traditionally avoided together; separate them by several hours." },
     { a: "milk", b: "banana", reason: "Alters gut flora, dampens digestive fire (Agni), and produces excess mucus/congestion." },
     { a: "milk", b: "citrus", reason: "Acidic fruits (lemon, orange, grapefruit) curdle milk in stomach, causing indigestion and heartburn." },
     { a: "milk", b: "salt", reason: "Salt with milk disturbs micro-circulatory channels (Srotas) and causes skin conditions." },

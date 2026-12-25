@@ -3,10 +3,18 @@ import { LockKeyhole, Sparkles } from "lucide-react";
 
 export function getStoredDosha() {
   try {
-    const raw = localStorage.getItem("ayurai_analysis");
-    const parsed = raw ? JSON.parse(raw) : null;
-    const value = String(parsed?.dosha || parsed?.dominant_dosha || parsed?.dosha_name || "").toLowerCase();
-    return ["vata", "pitta", "kapha"].includes(value) ? value : null;
+    const sources = ["ayurai_analysis", "ayurai_user"]
+      .map((key) => { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch { return null; } })
+      .filter(Boolean);
+    for (const source of sources) {
+      const candidates = [source, source.analysis, source.profile, source.result];
+      for (const candidate of candidates) {
+        const value = String(candidate?.dosha || candidate?.dominant_dosha || candidate?.dosha_name || "").toLowerCase();
+        const match = ["vata", "pitta", "kapha"].find((d) => value.includes(d));
+        if (match) return match;
+      }
+    }
+    return null;
   } catch { return null; }
 }
 
