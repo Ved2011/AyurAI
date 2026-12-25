@@ -786,10 +786,11 @@ const reactBuildPath = path.join(__dirname, "../frontend/build");
 const publicPath = path.join(__dirname, "public");
 
 const fs = require("fs");
-if (fs.existsSync(reactBuildPath)) {
+const reactIndexPath = path.join(reactBuildPath, "index.html");
+if (fs.existsSync(reactIndexPath)) {
   app.use(express.static(reactBuildPath));
   app.get("*", (req, res) => {
-    res.sendFile(path.join(reactBuildPath, "index.html"));
+    res.sendFile(reactIndexPath);
   });
 } else {
   app.use(express.static(publicPath));
